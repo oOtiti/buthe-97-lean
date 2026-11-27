@@ -14,10 +14,10 @@ Büthe 2016 的式 (7.1) 把素数计数误差界的起点写为 $x>59$，原定
 
 ## 1. 写清要验证的不等式
 
-设 $p$ 是素数，$k$ 是正整数。论文的半权计数 $J_0(x)$ 在 $p^k<x$ 时计入 $1/k$，在 $p^k=x$ 时计入一半。令 $li(x)$ 为对数积分，$B(x)$ 为论文允许的误差。 [Lean 的半权定义](AnalyticTransfer.lean) · [与论文计数的对应证明](PaperIdentity.lean)
+设 $p$ 是素数， $k$ 是正整数。论文的半权计数 $J_0(x)$ 在 $p^k<x$ 时计入 $1/k$，在 $p^k=x$ 时计入一半。令 $li(x)$ 为对数积分， $B(x)$ 为论文允许的误差。 [Lean 的半权定义](AnalyticTransfer.lean) · [与论文计数的对应证明](PaperIdentity.lean)
 
 $$
-J_0(x)=\sum_{p^k<x}\frac{1}{k}+\frac12\sum_{p^k=x}\frac{1}{k},
+J_0(x)=\sum_{p^k<x}\frac{1}{k}+\frac{1}{2}\sum_{p^k=x}\frac{1}{k},
 \qquad B(x)=\frac{\sqrt{x}\log x}{8\pi}.
 $$
 
@@ -37,17 +37,17 @@ J_0(x)=\frac{413}{15}\quad (89<x<97),
 \qquad L(96.28)<\frac{413}{15}<L(96.30).
 $$
 
-$L$ 在 $[59,5000]$ 上连续且严格递增。直观上，对数积分上升得比误差带变宽更快。求导后，可以用 $\log x\le9$、$\sqrt{x}\ge7$ 和 $\pi>3$ 看出导数为正。
+$L$ 在 $[59,5000]$ 上连续且严格递增。直观上，对数积分上升得比误差带变宽更快。求导后，可以用 $\log x\le9$、 $\sqrt{x}\ge7$ 和 $\pi>3$ 看出导数为正。
 
 $$
 L'(x)=\frac{1}{\log x}-\frac{\log x+2}{16\pi\sqrt{x}}>0
 \qquad (59<x<5000).
 $$
 
-介值定理给出唯一交点 $c$，满足 $L(c)=413/15$ 和 $96.28<c<96.30$。在 $89<x<97$ 内，$J_0(x)\le li(x)$，所以只需要检查误差带下沿。恰在 $c<x<97$ 时，$L(x)>J_0(x)$。到达素数 $97$ 时，半权计数加上 $1/2$，并由端点证书验证它回到误差带内。
+介值定理给出唯一交点 $c$，满足 $L(c)=413/15$ 和 $96.28<c<96.30$。在 $89<x<97$ 内， $J_0(x)\le li(x)$，所以只需要检查误差带下沿。恰在 $c<x<97$ 时， $L(x)>J_0(x)$。到达素数 $97$ 时，半权计数加上 $1/2$，并由端点证书验证它回到误差带内。
 
 $$
-J_0(97)=\frac{413}{15}+\frac12=\frac{841}{30},
+J_0(97)=\frac{413}{15}+\frac{1}{2}=\frac{841}{30},
 \qquad L(97)\le\frac{841}{30}\le U(97).
 $$
 
@@ -60,13 +60,13 @@ $$
 
 各跳点的实际半权值另行核验。有限计算只用于证明端点不等式，端点之间的全部实数由上述推理覆盖。 [证书与单调性](SharpCertificate.lean)
 
-**这一步的精确结论。** 在 $59<x\le5000$ 中，误差界恰好在开区间 $(c,97)$ 失效。它在 $97$ 处和整个 $[97,5000]$ 上成立。任何更小的起点 $b<97$ 都会包含一个满足 $\max(b,c)<x<97$ 的反例。因此，$97$ 是让误差界从起点连续成立到 $5000$ 的最小实数。 [区间分类](NearThreshold.lean) · [最小起点](CorrectedRange.lean)
+**这一步的精确结论。** 在 $59<x\le5000$ 中，误差界恰好在开区间 $(c,97)$ 失效。它在 $97$ 处和整个 $[97,5000]$ 上成立。任何更小的起点 $b<97$ 都会包含一个满足 $\max(b,c)<x<97$ 的反例。因此， $97$ 是让误差界从起点连续成立到 $5000$ 的最小实数。 [区间分类](NearThreshold.lean) · [最小起点](CorrectedRange.lean)
 
 ## 3. 从 5000 往后怎样接
 
 ### 把素数幂计数误差写成三项
 
-令 $J(x)=\sum_{p^k\le x}1/k$ 为包含完整跳跃的计数，$\psi(t)=\sum_{p^k\le t}\log p$ 为 Chebyshev 函数。设 $a=5000$、$K=1/(8\pi)$、$E(t)=\psi(t)-t$。利用 $\log p/\log(p^k)=1/k$ 做分部求和，再减去对数积分，得到 [分部求和恒等式](AnalyticTransfer.lean)
+令 $J(x)=\sum_{p^k\le x}1/k$ 为包含完整跳跃的计数， $\psi(t)=\sum_{p^k\le t}\log p$ 为 Chebyshev 函数。设 $a=5000$、 $K=1/(8\pi)$、 $E(t)=\psi(t)-t$。利用 $\log p/\log(p^k)=1/k$ 做分部求和，再减去对数积分，得到 [分部求和恒等式](AnalyticTransfer.lean)
 
 $$
 A=J(a)-li(a)-\frac{E(a)}{\log a}.
@@ -77,31 +77,31 @@ J(x)-li(x)=A+\frac{E(x)}{\log x}
 +\int_a^x\frac{E(t)}{t(\log t)^2}\,dt.
 $$
 
-Lean 在固定起点核验了 $|A|\le 2K\sqrt a$。如果在 $[a,x]$ 上知道
+Lean 在固定起点核验了 $|A|\le 2K\sqrt{a}$。如果在 $[a,x]$ 上知道
 
 $$
-|E(t)|\le K\sqrt t\log t(\log t-2),
+|E(t)|\le K\sqrt{t}\log t(\log t-2),
 $$
 
-那么末端项至多为 $K\sqrt{x}(\log x-2)$，被积函数的绝对值至多为 $K/\sqrt t$。把三项合起来，常数部分正好抵消。 [起点和传递估计](PsiSaving.lean)
+那么末端项至多为 $K\sqrt{x}(\log x-2)$，被积函数的绝对值至多为 $K/\sqrt{t}$。把三项合起来，常数部分正好抵消。 [起点和传递估计](PsiSaving.lean)
 
 $$
-2K\sqrt a+K\sqrt x(\log x-2)+2K(\sqrt x-\sqrt a)
-=K\sqrt x\log x.
+2K\sqrt{a}+K\sqrt{x}(\log x-2)+2K(\sqrt{x}-\sqrt{a})
+=K\sqrt{x}\log x.
 $$
 
 对 $x>a$，由误差带的连续性，左极限 $J(x^-)$ 和 $J(x)$ 都落在同一条误差带内，所以它们的平均 $J_0(x)$ 也在带内。 $x=a$ 由前一段的端点证书覆盖。 [从完整计数传递到半权计数](AnalyticTransfer.lean)
 
 ### 哪些估计供给这三项
 
-- **从 $5000$ 到 $10^{10}$。** RSBounds 的区间定理给出 $|E(t)|\le (4/5)\sqrt t$。当 $t\ge5000$ 时，$\log t\ge8$，因此 $\log t(\log t-2)\ge48>8\pi$，这个界就足够了。这一段的数学推导无需黎曼猜想。 [RSBounds 定理](https://github.com/Garald1/RSBounds/blob/82d7a55f02e52cd071cd8ed800cc889a23ad3e61/RSBounds/PsiFinite/Final.lean) · [Lean 比较步骤](middle/MiddleComparison.lean)
-- **从 $10^{10}$ 起。** 仓库使用全局黎曼猜想条件下的 Schoenfeld 显式估计。它给出 $\sqrt t(K(\log t)^2-0.2985\log t+4.62)$ 作为 $|E(t)|$ 的上界。此时 $\log t\ge22$，从而 $0.2985\log t-4.62\ge 2K\log t$，恰好提供分部求和所需的减量。 [Lean 中的 Schoenfeld 估计](integration/SchoenfeldSaving.lean)
+- **从 $5000$ 到 $10^{10}$。** RSBounds 的区间定理给出 $|E(t)|\le (4/5)\sqrt{t}$。当 $t\ge5000$ 时， $\log t\ge8$，因此 $\log t(\log t-2)\ge48>8\pi$，这个界就足够了。这一段的数学推导无需黎曼猜想。 [RSBounds 定理](https://github.com/Garald1/RSBounds/blob/82d7a55f02e52cd071cd8ed800cc889a23ad3e61/RSBounds/PsiFinite/Final.lean) · [Lean 比较步骤](middle/MiddleComparison.lean)
+- **从 $10^{10}$ 起。** 仓库使用全局黎曼猜想条件下的 Schoenfeld 显式估计。它给出 $\sqrt{t}(K(\log t)^2-0.2985\log t+4.62)$ 作为 $|E(t)|$ 的上界。此时 $\log t\ge22$，从而 $0.2985\log t-4.62\ge 2K\log t$，恰好提供分部求和所需的减量。 [Lean 中的 Schoenfeld 估计](integration/SchoenfeldSaving.lean)
 
 ## 目前的结论与 Lean 核验
 
 | 范围 | 数学结论 | 本仓库的核验状态 |
 | --- | --- | --- |
-| $59<x\le5000$ | 失败区间恰为 $(c,97)$。$97$ 是连续成立到 5000 的最小起点。 | 已用 Lean 4.36.0 构建并检查公理依赖，包含 $x=97$。 |
+| $59<x\le5000$ | 失败区间恰为 $(c,97)$。 $97$ 是连续成立到 5000 的最小起点。 | 已用 Lean 4.36.0 构建并检查公理依赖，包含 $x=97$。 |
 | $5000\le x\le10^{10}$ | 引用 RSBounds 的区间定理后，分部求和给出同一个误差界，无需全局黎曼猜想。 | 已提供 Lean 4.35.0 中段代码和衔接源码，完整本地重放及跨工具链合并核验待完成。 |
 | 所有 $x\ge97$ | 接上中段后，在全局黎曼猜想条件下，误差界可一路成立。左侧反例仍证明 $97$ 最小。 | 以全局黎曼猜想和中段估计为显式前提的版本已构建。消去中段输入的合并构建待核验。 |
 
