@@ -74,7 +74,7 @@ $$
 
 $$
 J(x)-li(x)=A+\frac{E(x)}{\log x}
-+\int_a^x\frac{E(t)}{t(\log t)^2}\,dt.
++\int_a^x\frac{E(t)}{t(\log t)^2}\thinspace dt.
 $$
 
 Lean 在固定起点核验了 $|A|\le 2K\sqrt{a}$。如果在 $[a,x]$ 上知道
