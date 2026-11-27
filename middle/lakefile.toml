@@ -1,0 +1,11 @@
+name = "buthe_middle_estimate"
+defaultTargets = ["MiddleEstimate"]
+
+[[require]]
+name = "RSBounds"
+git = "https://github.com/Garald1/RSBounds"
+rev = "82d7a55f02e52cd071cd8ed800cc889a23ad3e61"
+
+[[lean_lib]]
+name = "MiddleEstimate"
+globs = ["MiddleComparison", "MiddleEstimate"]

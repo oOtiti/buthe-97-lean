@@ -1,0 +1,12 @@
+Büthe 2016 threshold formalization
+
+The IEANTN vocabulary and related source files are derived from
+https://github.com/teorth/IEANTN at fd4a810f3f8fddf2fa019fea38f888a86210b43a.
+The original copyright and author notices are retained. Proof elaboration was
+adjusted in three files for Lean 4.36.0. The source distribution is Apache-2.0.
+
+Teddy Tennant reported the finite exception in IEANTN issue 284.
+https://github.com/teorth/IEANTN/issues/284
+
+Schoenfeld and RSBounds are separate, pinned dependencies with their own
+licenses and attribution. Their source trees are fetched from their repositories.

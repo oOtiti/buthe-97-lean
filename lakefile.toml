@@ -1,0 +1,16 @@
+name = "buthe97"
+defaultTargets = ["Buthe97"]
+
+[[require]]
+name = "Schoenfeld"
+git = "https://github.com/senamakel/schoenfeld-rh"
+rev = "0d24a0c5eac14301655ed2c65163404560e07892"
+
+[[lean_lib]]
+name = "Buthe97"
+globs = ["Buthe97", "IEANTN.+", "AnalyticTransfer", "CorrectedRange", "IntermediateRange", "LargeRange", "LogIntegral", "NearThreshold", "PaperIdentity", "Primes", "PsiSaving", "SharpCertificate", "SharpCounting", "SharpData", "SharpIntegral", "SharpNumerics", "SharpResult"]
+
+[[lean_lib]]
+name = "Bridge"
+srcDir = "integration"
+globs = ["SchoenfeldSaving", "CorrectedGlobalRange"]
